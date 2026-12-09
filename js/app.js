@@ -14,13 +14,13 @@
 
   const DEFAULTS = { year: 490, epoch: 490, offset: 0, rate: 50 };
   const state = { ...DEFAULTS };
-  let textScale = 1;
+  let view = { cssW: LOGICAL, compact: false, textScale: 1 };
   let animId = null;
 
   const clampYear = y => Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(y)));
 
   function render() {
-    drawSky(ctx, state, textScale);
+    drawSky(ctx, state, view);
     renderInfo(infoBox, state);
   }
 
@@ -97,7 +97,7 @@
   animateBtn.addEventListener('click', () => (animId !== null ? stopAnimation() : startAnimation()));
 
   // --- init ----------------------------------------------------------
-  function resize() { textScale = setupCanvas(canvas, ctx); render(); }
+  function resize() { view = setupCanvas(canvas, ctx); render(); }
 
   try {
     if (!canvas || !ctx) throw new Error('Canvas not available');
