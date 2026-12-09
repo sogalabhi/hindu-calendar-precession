@@ -12,7 +12,7 @@
   const resetBtn = document.getElementById('resetBtn');
   const infoBox = document.getElementById('infoBox');
 
-  const DEFAULTS = { year: 490, epoch: 490, offset: 0, rate: 50 };
+  const DEFAULTS = { year: 490, epoch: 490, rate: 50 };
   const state = { ...DEFAULTS };
   let view = { cssW: LOGICAL, compact: false, textScale: 1 };
   let animId = null;
@@ -69,18 +69,12 @@
     setYear(Number(v));
   });
   yearSlider.addEventListener('input', () => setYear(yearSlider.value));
-  function applyEpochKey(key) {
-    const { epoch, offset } = parseEpochKey(key);
-    state.epoch = epoch;
-    state.offset = offset;
-    epochSel.value = key.includes(':') ? key : key + ':0';
-  }
-  epochSel.addEventListener('change', () => { applyEpochKey(epochSel.value); render(); });
+  epochSel.addEventListener('change', () => { state.epoch = Number(epochSel.value); render(); });
   rateSel.addEventListener('change', () => { state.rate = Number(rateSel.value); render(); });
 
   document.querySelectorAll('.presets button').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.ep) applyEpochKey(btn.dataset.ep);
+      if (btn.dataset.ep) { state.epoch = Number(btn.dataset.ep); epochSel.value = btn.dataset.ep; }
       setYear(btn.dataset.y);
     });
   });
@@ -88,7 +82,7 @@
   resetBtn.addEventListener('click', () => {
     stopAnimation();
     Object.assign(state, DEFAULTS);
-    epochSel.value = DEFAULTS.epoch + ':' + DEFAULTS.offset;
+    epochSel.value = String(DEFAULTS.epoch);
     rateSel.value = String(DEFAULTS.rate);
     syncYearControls();
     render();

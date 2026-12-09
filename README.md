@@ -21,14 +21,13 @@ The info panel reports the equinox's sidereal longitude and which nakṣatra and
 
 ## Epoch options
 
-| Option | Zero ayanāṃśa | Ring rotation |
+| Option | Zero ayanāṃśa | Note |
 | --- | --- | --- |
-| Lahiri | ≈ 285 CE | none |
-| Sūrya Siddhānta | ≈ 490 CE | none |
-| Varāhamihira (+8° anticlockwise) | 285 CE (Lahiri) | rings rotated +8° anticlockwise |
-| Varāhamihira (8° clockwise) | 285 CE (Lahiri) | rings rotated 8° clockwise |
+| Lahiri | ≈ 285 CE | modern |
+| Sūrya Siddhānta | ≈ 490 CE | classical (default) |
+| Varāhamihira | 148 BCE (vernal equinox at 0° Aśvinī / Meṣa) | addition |
 
-Lahiri and Sūrya Siddhānta follow the source model. The two Varāhamihira options are additions: they keep the Lahiri precession path and rotate the Nakṣatra and Rāśi rings by 8° while the equinox and solstice markers stay where precession puts them.
+Lahiri and Sūrya Siddhānta follow the source model. The Varāhamihira epoch is an addition and has not been independently verified.
 
 Precession rates offered: 50″/yr (standard), 50.29″/yr (modern mean) and 48″/yr (older estimate).
 

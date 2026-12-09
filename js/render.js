@@ -49,7 +49,6 @@ function drawSky(ctx, state, view) {
   const fs = (base, minPx) => view.compact ? minPx * LOGICAL / view.cssW : base * view.textScale;
   const font = (weight, base, minPx) => `${weight} ${fs(base, minPx)}px system-ui, sans-serif`.trim();
   const ay = ayanamsa(state.year, state.epoch, state.rate);
-  const off = state.offset;   // ring rotation, degrees anticlockwise
 
   ctx.clearRect(0, 0, LOGICAL, LOGICAL);
   ctx.textAlign = 'center';
@@ -65,7 +64,7 @@ function drawSky(ctx, state, view) {
     const s = RASHIS[i].start;
     ctx.beginPath();
     ctx.moveTo(C, C);
-    ctx.arc(C, C, R_RASHI, -(s + off) * Math.PI / 180, -(s + off + 30) * Math.PI / 180, true);
+    ctx.arc(C, C, R_RASHI, -s * Math.PI / 180, -(s + 30) * Math.PI / 180, true);
     ctx.closePath();
     ctx.fillStyle = alpha(THEME.ring, i % 2 === 0 ? 0.06 : 0.02);
     ctx.fill();
@@ -93,8 +92,8 @@ function drawSky(ctx, state, view) {
     ctx.lineWidth = w;
     ctx.stroke();
   };
-  for (let i = 0; i < 27; i++) spoke(R_INNER - 10, R_OUTER, i * NAK_SPAN + off, alpha(THEME.ring, 0.22), 1);
-  for (let i = 0; i < 12; i++) spoke(R_INNER - 20, R_RASHI, i * 30 + off, alpha(THEME.ring, 0.55), 1.5);
+  for (let i = 0; i < 27; i++) spoke(R_INNER - 10, R_OUTER, i * NAK_SPAN, alpha(THEME.ring, 0.22), 1);
+  for (let i = 0; i < 12; i++) spoke(R_INNER - 20, R_RASHI, i * 30, alpha(THEME.ring, 0.55), 1.5);
 
   // Equinoxes and solstices: tropical longitude k·90° sits at sidereal −ayanāṃśa + k·90°
   const points = [
@@ -129,14 +128,14 @@ function drawSky(ctx, state, view) {
   // Nakṣatra labels (compact: numbers 1–27)
   ctx.font = font('', 11, 10);
   for (let i = 0; i < 27; i++) {
-    const p = polar(C, C, R_NAK_LABEL, i * NAK_SPAN + NAK_SPAN / 2 + off);
+    const p = polar(C, C, R_NAK_LABEL, i * NAK_SPAN + NAK_SPAN / 2);
     ctx.fillStyle = THEME.nak;
     ctx.fillText(view.compact ? String(i + 1) : NAK_SHORT[i], p.x, p.y);
   }
 
   // Rāśi labels, with a halo so the marker lines never strike through them
   for (let i = 0; i < 12; i++) {
-    const mid = RASHIS[i].start + 15 + off;
+    const mid = RASHIS[i].start + 15;
     ctx.font = font('bold', 12, 10);
     if (view.compact) {
       const p = polar(C, C, R_RASHI - 38, mid);
@@ -189,12 +188,11 @@ function drawSky(ctx, state, view) {
 
 function renderInfo(box, state) {
   const ay = ayanamsa(state.year, state.epoch, state.rate);
-  // Rings are rotated by `off`, so the equinox's longitude in the ring frame is -(ay + off)
-  const ve = vernalEquinoxSidereal(ay + state.offset);
+  const ve = vernalEquinoxSidereal(ay);
   const loc = locateLongitude(ve);
   box.innerHTML = `
     <strong>Year:</strong> ${formatYear(state.year)}<br>
-    <strong>Epoch:</strong> ${EPOCH_LABELS[state.epoch + ':' + state.offset]}<br>
+    <strong>Epoch:</strong> ${EPOCH_LABELS[state.epoch]}<br>
     <strong>Ayanāṃśa:</strong> ${ay.toFixed(2)}°<br>
     <strong>Vernal Equinox</strong> is at sidereal longitude <strong>${ve.toFixed(1)}°</strong><br>
     → inside <strong>${NAKSHATRAS[loc.nakIdx]}</strong> (Nakṣatra)<br>

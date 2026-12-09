@@ -49,10 +49,9 @@
       <div class="ctrl-group">
         <label for="epoch">Epoch (zero ayanāṃśa year)</label>
         <select id="epoch">
-          <option value="285:0">Lahiri (≈ 285 CE) – modern</option>
-          <option value="490:0" selected>Sūrya Siddhānta (≈ 490 CE) – classical</option>
-          <option value="285:8">Varāhamihira – Lahiri, rings +8° anticlockwise</option>
-          <option value="285:-8">Varāhamihira – Lahiri, rings 8° clockwise</option>
+          <option value="285">Lahiri (≈ 285 CE) – modern</option>
+          <option value="490" selected>Sūrya Siddhānta (≈ 490 CE) – classical</option>
+          <option value="-148">Varāhamihira (148 BCE – VE at 0° Aśvinī / Meṣa)</option>
         </select>
       </div>
 
@@ -70,6 +69,7 @@
         <div class="presets">
           <button data-y="490" data-ep="490">Zero ayanāṃśa (Sūrya)</button>
           <button data-y="285" data-ep="285">Zero ayanāṃśa (Lahiri)</button>
+          <button data-y="-148" data-ep="-148">Zero ayanāṃśa (Varāhamihira)</button>
           <button data-y="-1180" data-ep="490">Vedāṅga Jyotiṣa</button>
           <button data-y="-2150" data-ep="490">Taittirīya Saṃhitā</button>
           <button data-y="-4000" data-ep="490">Antiquity (Mṛgaśīrṣa)</button>
@@ -95,7 +95,7 @@
     Equinoxes and solstices precess westward relative to the fixed stars at ~50″ per year.</p>
     <p>Notes: positive years = CE, negative = BCE; the one-year ambiguity around year 0 changes the result by only ~0.014°.
     The Lahiri (285 CE) and Sūrya Siddhānta (490 CE) epochs follow the source model.
-    The two Varāhamihira options are additions: they use the Lahiri zero year and rotate the Nakṣatra and Rāśi rings by 8° (anticlockwise or clockwise) while the equinox and solstice markers keep their precession path.
+    The Varāhamihira epoch sets zero ayanāṃśa at 148 BCE, so the Vernal Equinox falls at 0° Aśvinī / Meṣa in that year. It is an addition to the source model and has not been independently verified.
     Preset dates are illustrative and depend on the chosen epoch and precession rate.</p>
     <p class="copyright">© 2026 Soghal Ramprasad. All rights reserved. This is a Soghal Ramprasad tool.</p>
   </div>
