@@ -43,8 +43,12 @@ const RASHIS = [
   { name: "Mīna",     eng: "Pisces",      start: 330 }
 ];
 
-// Zero-ayanāṃśa epochs
+// Epoch options, keyed "<zero-ayanāṃśa year>:<ring offset in degrees>".
+// Ring offset rotates the Nakṣatra + Rāśi rings anticlockwise (+) or clockwise (−);
+// the equinox/solstice markers keep following the precession path of the epoch year.
 const EPOCH_LABELS = {
-  "285":  "Lahiri (≈285 CE)",
-  "490":  "Sūrya Siddhānta (≈490 CE)"
+  "285:0":  "Lahiri (≈285 CE)",
+  "490:0":  "Sūrya Siddhānta (≈490 CE)",
+  "285:8":  "Varāhamihira (Lahiri, rings +8° anticlockwise)",
+  "285:-8": "Varāhamihira (Lahiri, rings 8° clockwise)"
 };

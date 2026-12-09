@@ -29,6 +29,7 @@ function haloText(ctx, text, x, y, fill) {
 function drawSky(ctx, state, textScale) {
   const fp = px => px * textScale;
   const ay = ayanamsa(state.year, state.epoch, state.rate);
+  const off = state.offset;   // ring rotation, degrees anticlockwise
 
   ctx.clearRect(0, 0, LOGICAL, LOGICAL);
   ctx.textAlign = 'center';
@@ -44,7 +45,7 @@ function drawSky(ctx, state, textScale) {
     const s = RASHIS[i].start;
     ctx.beginPath();
     ctx.moveTo(C, C);
-    ctx.arc(C, C, R_RASHI, -s * Math.PI / 180, -(s + 30) * Math.PI / 180, true);
+    ctx.arc(C, C, R_RASHI, -(s + off) * Math.PI / 180, -(s + off + 30) * Math.PI / 180, true);
     ctx.closePath();
     ctx.fillStyle = i % 2 === 0 ? 'rgba(129,199,132,0.08)' : 'rgba(129,199,132,0.04)';
     ctx.fill();
@@ -72,20 +73,20 @@ function drawSky(ctx, state, textScale) {
     ctx.lineWidth = w;
     ctx.stroke();
   };
-  for (let i = 0; i < 27; i++) spoke(R_INNER - 10, R_OUTER, i * NAK_SPAN, 'rgba(255,183,77,0.18)', 1);
-  for (let i = 0; i < 12; i++) spoke(R_INNER - 20, R_RASHI, i * 30, 'rgba(129,199,132,0.35)', 1.5);
+  for (let i = 0; i < 27; i++) spoke(R_INNER - 10, R_OUTER, i * NAK_SPAN + off, 'rgba(255,183,77,0.18)', 1);
+  for (let i = 0; i < 12; i++) spoke(R_INNER - 20, R_RASHI, i * 30 + off, 'rgba(129,199,132,0.35)', 1.5);
 
   // Nakṣatra labels
   ctx.font = fp(11) + 'px system-ui, sans-serif';
   for (let i = 0; i < 27; i++) {
-    const p = polar(C, C, R_NAK_LABEL, i * NAK_SPAN + NAK_SPAN / 2);
+    const p = polar(C, C, R_NAK_LABEL, i * NAK_SPAN + NAK_SPAN / 2 + off);
     ctx.fillStyle = '#ffb74d';
     ctx.fillText(NAK_SHORT[i], p.x, p.y);
   }
 
   // Rāśi labels
   for (let i = 0; i < 12; i++) {
-    const mid = RASHIS[i].start + 15;
+    const mid = RASHIS[i].start + 15 + off;
     const p = polar(C, C, R_RASHI - 28, mid);
     ctx.font = 'bold ' + fp(12) + 'px system-ui, sans-serif';
     ctx.fillStyle = '#81c784';
@@ -160,11 +161,12 @@ function drawSky(ctx, state, textScale) {
 
 function renderInfo(box, state) {
   const ay = ayanamsa(state.year, state.epoch, state.rate);
-  const ve = vernalEquinoxSidereal(ay);
+  // Rings are rotated by `off`, so the equinox's longitude in the ring frame is -(ay + off)
+  const ve = vernalEquinoxSidereal(ay + state.offset);
   const loc = locateLongitude(ve);
   box.innerHTML = `
     <strong>Year:</strong> ${formatYear(state.year)}<br>
-    <strong>Epoch:</strong> ${EPOCH_LABELS[String(state.epoch)]}<br>
+    <strong>Epoch:</strong> ${EPOCH_LABELS[state.epoch + ':' + state.offset]}<br>
     <strong>Ayanāṃśa:</strong> ${ay.toFixed(2)}°<br>
     <strong>Vernal Equinox</strong> is at sidereal longitude <strong>${ve.toFixed(1)}°</strong><br>
     → inside <strong>${NAKSHATRAS[loc.nakIdx]}</strong> (Nakṣatra)<br>

@@ -33,3 +33,9 @@ function polar(cx, cy, r, deg) {
   const rad = deg * Math.PI / 180;
   return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
 }
+
+// "285:-8" -> { epoch: 285, offset: -8 }; a bare "490" means no ring offset.
+function parseEpochKey(key) {
+  const [e, o] = String(key).split(':');
+  return { epoch: Number(e), offset: Number(o || 0) };
+}

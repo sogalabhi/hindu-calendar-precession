@@ -45,8 +45,10 @@
       <div class="ctrl-group">
         <label for="epoch">Epoch (zero ayanāṃśa year)</label>
         <select id="epoch">
-          <option value="285">Lahiri (≈ 285 CE) – modern</option>
-          <option value="490" selected>Sūrya Siddhānta (≈ 490 CE) – classical</option>
+          <option value="285:0">Lahiri (≈ 285 CE) – modern</option>
+          <option value="490:0" selected>Sūrya Siddhānta (≈ 490 CE) – classical</option>
+          <option value="285:8">Varāhamihira – Lahiri, rings +8° anticlockwise</option>
+          <option value="285:-8">Varāhamihira – Lahiri, rings 8° clockwise</option>
         </select>
       </div>
 
@@ -90,6 +92,7 @@
     Equinoxes and solstices precess westward relative to the fixed stars at ~50″ per year.</p>
     <p>Notes: positive years = CE, negative = BCE; the one-year ambiguity around year 0 changes the result by only ~0.014°.
     The Lahiri (285 CE) and Sūrya Siddhānta (490 CE) epochs follow the source model.
+    The two Varāhamihira options are additions: they use the Lahiri zero year and rotate the Nakṣatra and Rāśi rings by 8° (anticlockwise or clockwise) while the equinox and solstice markers keep their precession path.
     Preset dates are illustrative and depend on the chosen epoch and precession rate.</p>
     <p class="copyright">© 2026 Soghal Ramprasad. All rights reserved. This is a Soghal Ramprasad tool.</p>
   </div>
