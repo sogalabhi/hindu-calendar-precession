@@ -1,15 +1,30 @@
 /* © 2026 Soghal Ramprasad. All rights reserved. */
 :root {
-  --bg: #0f1419;
-  --card: #1a2332;
-  --text: #e7ecf3;
-  --muted: #8b9bb4;
-  --accent: #f0a500;
-  --accent2: #4fc3f7;
-  --rashi: #81c784;
-  --nak: #ffb74d;
-  --eq: #ef5350;
-  --sol: #ab47bc;
+  /* Surfaces */
+  --bg: #000;
+  --card: #000;
+  --panel: #000;
+  --border: #2b3038;   /* hairlines only; surfaces are pure black */
+  --canvas-bg: #000;
+
+  /* Text */
+  --text: #fff;
+  --muted: #fff;
+
+  /* The single warm accent (UI only: title, year, primary action) */
+  --accent: #d4a24c;
+
+  /* Fixed background: neutral blue-greys, told apart by tone and weight */
+  --ring: #7e8ca3;
+  --nak: #fff;           /* nakṣatra labels / legend */
+  --rashi: #7e8ca3;      /* rāśi labels / legend */
+  --earth: #fff;
+
+  /* The only saturated colours: the four moving markers */
+  --eq: #e8735a;         /* equinoxes */
+  --sol: #6fb1e6;        /* solstices */
+
+  --link: #8fb4e0;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -35,7 +50,7 @@ h1 { font-size: 1.45rem; font-weight: 600; margin-bottom: 4px; color: var(--acce
   border-radius: 12px;
   padding: 12px;
   position: relative;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
   min-height: 360px;
 }
 canvas {
@@ -45,10 +60,10 @@ canvas {
   height: auto;
   aspect-ratio: 1 / 1;
   border-radius: 8px;
-  background: #0b1018;
+  background: var(--canvas-bg);
   margin: 0 auto;
 }
-.fallback { color: #ffb74d; padding: 24px 16px; text-align: center; font-size: 0.95rem; line-height: 1.5; }
+.fallback { color: var(--accent); padding: 24px 16px; text-align: center; font-size: 0.95rem; line-height: 1.5; }
 .controls {
   background: var(--card);
   border-radius: 12px;
@@ -56,7 +71,7 @@ canvas {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
 }
 .ctrl-group label, .ctrl-group .group-label {
   display: block;
@@ -71,8 +86,8 @@ input[type="number"] {
   width: 110px;
   padding: 8px 10px;
   border-radius: 6px;
-  border: 1px solid #2a3a4f;
-  background: #0f1724;
+  border: 1px solid var(--border);
+  background: var(--panel);
   color: var(--text);
   font-size: 1rem;
   font-weight: 600;
@@ -81,25 +96,27 @@ input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
 select, button {
   padding: 8px 12px;
   border-radius: 6px;
-  border: 1px solid #2a3a4f;
-  background: #0f1724;
+  border: 1px solid var(--border);
+  background: var(--panel);
   color: var(--text);
   font-size: 0.9rem;
   cursor: pointer;
 }
 select { width: 100%; }
-button { background: linear-gradient(135deg, #2a3f5f, #1e2d45); transition: background 0.15s; }
-button:hover { background: linear-gradient(135deg, #334d6e, #253752); }
+button { background: #000; transition: background 0.15s, border-color 0.15s; }
+button:hover { background: #000; border-color: var(--accent); }
 button.primary {
-  background: linear-gradient(135deg, #c48a00, #a06e00);
-  border-color: #d4a017;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1305;
   font-weight: 600;
 }
-:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+button.primary:hover { background: #e0b261; border-color: #e0b261; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .presets button { font-size: 0.78rem; padding: 7px 6px; text-align: left; }
 .info-box {
-  background: #0f1724;
+  background: var(--panel);
   border-radius: 8px;
   padding: 12px;
   font-size: 0.85rem;
@@ -122,5 +139,5 @@ button.primary {
 .leg-sol::before { background: var(--sol); }
 .footer-note { max-width: 1200px; margin: 20px auto 0; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
 .footer-note p + p { margin-top: 8px; }
-.footer-note a { color: var(--accent2); }
-.copyright { margin-top: 14px; padding-top: 10px; border-top: 1px solid #2a3a4f; }
+.footer-note a { color: var(--link); }
+.copyright { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }

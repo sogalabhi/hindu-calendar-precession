@@ -6,7 +6,22 @@ const C = LOGICAL / 2;
 const R_OUTER = 310, R_RASHI = 250, R_INNER = 190, R_NAK_LABEL = 335;
 const R_CARDINAL_LABEL = 158;   // inside the ecliptic circle, clear of the rāśi labels
 
+// Colours come from CSS custom properties (css/style.css) so the palette lives in one place.
+let THEME = {};
+function loadTheme() {
+  const cs = getComputedStyle(document.documentElement);
+  const get = n => cs.getPropertyValue('--' + n).trim();
+  THEME = {};
+  ['canvas-bg', 'ring', 'nak', 'rashi', 'earth', 'eq', 'sol', 'accent', 'text'].forEach(n => { THEME[n] = get(n); });
+}
+function alpha(hex, a) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
 function setupCanvas(canvas, ctx) {
+  loadTheme();
   const dpr = window.devicePixelRatio || 1;
   const cssW = canvas.clientWidth || LOGICAL;
   canvas.width = Math.round(cssW * dpr);
@@ -20,7 +35,7 @@ function setupCanvas(canvas, ctx) {
 function haloText(ctx, text, x, y, fill) {
   ctx.lineJoin = 'round';
   ctx.lineWidth = 4;
-  ctx.strokeStyle = 'rgba(11,16,24,0.9)';
+  ctx.strokeStyle = alpha(THEME['canvas-bg'], 0.92);
   ctx.strokeText(text, x, y);
   ctx.fillStyle = fill;
   ctx.fillText(text, x, y);
@@ -37,7 +52,7 @@ function drawSky(ctx, state, textScale) {
 
   ctx.beginPath();
   ctx.arc(C, C, R_OUTER + 20, 0, Math.PI * 2);
-  ctx.fillStyle = '#0b1018';
+  ctx.fillStyle = THEME['canvas-bg'];
   ctx.fill();
 
   // Rāśi sectors
@@ -47,7 +62,7 @@ function drawSky(ctx, state, textScale) {
     ctx.moveTo(C, C);
     ctx.arc(C, C, R_RASHI, -(s + off) * Math.PI / 180, -(s + off + 30) * Math.PI / 180, true);
     ctx.closePath();
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(129,199,132,0.08)' : 'rgba(129,199,132,0.04)';
+    ctx.fillStyle = alpha(THEME.ring, i % 2 === 0 ? 0.06 : 0.02);
     ctx.fill();
   }
 
@@ -60,9 +75,9 @@ function drawSky(ctx, state, textScale) {
     ctx.stroke();
     ctx.setLineDash([]);
   };
-  ring(R_OUTER, 'rgba(255,183,77,0.35)');
-  ring(R_RASHI, 'rgba(129,199,132,0.4)');
-  ring(R_INNER, 'rgba(255,255,255,0.15)', [4, 4]);
+  ring(R_OUTER, alpha(THEME.ring, 0.45));
+  ring(R_RASHI, alpha(THEME.ring, 0.55));
+  ring(R_INNER, alpha(THEME.ring, 0.30), [4, 4]);
 
   const spoke = (r1, r2, deg, style, w) => {
     const a = polar(C, C, r1, deg), b = polar(C, C, r2, deg);
@@ -73,14 +88,14 @@ function drawSky(ctx, state, textScale) {
     ctx.lineWidth = w;
     ctx.stroke();
   };
-  for (let i = 0; i < 27; i++) spoke(R_INNER - 10, R_OUTER, i * NAK_SPAN + off, 'rgba(255,183,77,0.18)', 1);
-  for (let i = 0; i < 12; i++) spoke(R_INNER - 20, R_RASHI, i * 30 + off, 'rgba(129,199,132,0.35)', 1.5);
+  for (let i = 0; i < 27; i++) spoke(R_INNER - 10, R_OUTER, i * NAK_SPAN + off, alpha(THEME.ring, 0.22), 1);
+  for (let i = 0; i < 12; i++) spoke(R_INNER - 20, R_RASHI, i * 30 + off, alpha(THEME.ring, 0.55), 1.5);
 
   // Nakṣatra labels
   ctx.font = fp(11) + 'px system-ui, sans-serif';
   for (let i = 0; i < 27; i++) {
     const p = polar(C, C, R_NAK_LABEL, i * NAK_SPAN + NAK_SPAN / 2 + off);
-    ctx.fillStyle = '#ffb74d';
+    ctx.fillStyle = THEME.nak;
     ctx.fillText(NAK_SHORT[i], p.x, p.y);
   }
 
@@ -89,20 +104,20 @@ function drawSky(ctx, state, textScale) {
     const mid = RASHIS[i].start + 15 + off;
     const p = polar(C, C, R_RASHI - 28, mid);
     ctx.font = 'bold ' + fp(12) + 'px system-ui, sans-serif';
-    ctx.fillStyle = '#81c784';
+    ctx.fillStyle = THEME.rashi;
     ctx.fillText(RASHIS[i].name, p.x, p.y);
     const p2 = polar(C, C, R_RASHI - 42, mid);
     ctx.font = fp(9) + 'px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(129,199,132,0.7)';
+    ctx.fillStyle = alpha(THEME.rashi, 0.75);
     ctx.fillText(RASHIS[i].eng, p2.x, p2.y);
   }
 
   // Equinoxes and solstices: tropical longitude k·90° sits at sidereal −ayanāṃśa + k·90°
   const points = [
-    { name: 'Vernal Equinox',   lon: -ay,       color: '#ef5350' },
-    { name: 'Summer Solstice',  lon: -ay + 90,  color: '#ab47bc' },
-    { name: 'Autumnal Equinox', lon: -ay + 180, color: '#ef5350' },
-    { name: 'Winter Solstice',  lon: -ay + 270, color: '#ab47bc' }
+    { name: 'Vernal Equinox',   lon: -ay,       color: THEME.eq },
+    { name: 'Summer Solstice',  lon: -ay + 90,  color: THEME.sol },
+    { name: 'Autumnal Equinox', lon: -ay + 180, color: THEME.eq },
+    { name: 'Winter Solstice',  lon: -ay + 270, color: THEME.sol }
   ];
 
   ctx.beginPath();
@@ -111,7 +126,7 @@ function drawSky(ctx, state, textScale) {
     i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
   });
   ctx.closePath();
-  ctx.strokeStyle = 'rgba(239,83,80,0.35)';
+  ctx.strokeStyle = alpha(THEME.eq, 0.35);
   ctx.lineWidth = 1.5;
   ctx.setLineDash([6, 4]);
   ctx.stroke();
@@ -122,7 +137,7 @@ function drawSky(ctx, state, textScale) {
     ctx.beginPath();
     ctx.moveTo(C, C);
     ctx.lineTo(p.x, p.y);
-    ctx.strokeStyle = pt.color + '55';
+    ctx.strokeStyle = alpha(pt.color, 0.33);
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -130,8 +145,8 @@ function drawSky(ctx, state, textScale) {
     ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
     ctx.fillStyle = pt.color;
     ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = THEME['canvas-bg'];
+    ctx.lineWidth = 2;
     ctx.stroke();
   });
   // Labels last so lines never run over them
@@ -144,19 +159,19 @@ function drawSky(ctx, state, textScale) {
   // Centre
   ctx.beginPath();
   ctx.arc(C, C, 20, 0, Math.PI * 2);
-  ctx.fillStyle = '#4fc3f7';
+  ctx.fillStyle = THEME.earth;
   ctx.fill();
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = alpha(THEME.earth, 0.35);
+  ctx.lineWidth = 3;
   ctx.stroke();
   ctx.font = 'bold ' + fp(10) + 'px system-ui, sans-serif';
-  ctx.fillStyle = '#0b1018';
+  ctx.fillStyle = THEME['canvas-bg'];
   ctx.fillText('Earth', C, C);
 
   ctx.font = fp(13) + 'px system-ui, sans-serif';
-  haloText(ctx, 'Precession of the Equinoxes', C, C + 44, 'rgba(255,255,255,0.6)');
+  haloText(ctx, 'Precession of the Equinoxes', C, C + 44, THEME.text);
   ctx.font = 'bold ' + fp(16) + 'px system-ui, sans-serif';
-  haloText(ctx, formatYear(state.year), C, C - 40, '#f0a500');
+  haloText(ctx, formatYear(state.year), C, C - 40, THEME.accent);
 }
 
 function renderInfo(box, state) {
