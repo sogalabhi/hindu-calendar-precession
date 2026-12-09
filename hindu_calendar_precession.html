@@ -1,178 +1,16 @@
 <!DOCTYPE html>
+<!--
+  Antiquity of the Hindu Calendar – Precession of the Equinoxes
+  © 2026 Soghal Ramprasad. All rights reserved.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Soghal Ramprasad">
+<meta name="copyright" content="© 2026 Soghal Ramprasad. All rights reserved.">
 <title>Antiquity of the Hindu Calendar – Precession of the Equinoxes</title>
-<style>
-  :root {
-    --bg: #0f1419;
-    --card: #1a2332;
-    --text: #e7ecf3;
-    --muted: #8b9bb4;
-    --accent: #f0a500;
-    --accent2: #4fc3f7;
-    --rashi: #81c784;
-    --nak: #ffb74d;
-    --eq: #ef5350;
-    --sol: #ab47bc;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 16px;
-    line-height: 1.45;
-  }
-  h1 {
-    font-size: 1.45rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: var(--accent);
-  }
-  .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
-  .layout {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; }
-  }
-  .canvas-wrap {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 12px;
-    position: relative;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
-    min-height: 360px;
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    max-width: 720px;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    border-radius: 8px;
-    background: #0b1018;
-    cursor: grab;
-    margin: 0 auto;
-  }
-  canvas:active { cursor: grabbing; }
-  .fallback {
-    color: #ffb74d;
-    padding: 24px 16px;
-    text-align: center;
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
-  .controls {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
-  }
-  .ctrl-group label {
-    display: block;
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .year-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  input[type="number"] {
-    width: 110px;
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid #2a3a4f;
-    background: #0f1724;
-    color: var(--text);
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  input[type="range"] {
-    flex: 1;
-    accent-color: var(--accent);
-  }
-  select, button {
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #2a3a4f;
-    background: #0f1724;
-    color: var(--text);
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  button {
-    background: linear-gradient(135deg, #2a3f5f, #1e2d45);
-    transition: background 0.15s;
-  }
-  button:hover { background: linear-gradient(135deg, #334d6e, #253752); }
-  button.primary {
-    background: linear-gradient(135deg, #c48a00, #a06e00);
-    border-color: #d4a017;
-    font-weight: 600;
-  }
-  .presets {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  .presets button {
-    font-size: 0.78rem;
-    padding: 7px 6px;
-    text-align: left;
-  }
-  .info-box {
-    background: #0f1724;
-    border-radius: 8px;
-    padding: 12px;
-    font-size: 0.85rem;
-    border-left: 3px solid var(--accent);
-  }
-  .info-box strong { color: var(--accent); }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 8px;
-  }
-  .legend span::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 5px;
-    vertical-align: middle;
-  }
-  .leg-nak::before { background: var(--nak); }
-  .leg-rashi::before { background: var(--rashi); }
-  .leg-eq::before { background: var(--eq); }
-  .leg-sol::before { background: var(--sol); }
-  .footer-note {
-    max-width: 1200px;
-    margin: 20px auto 0;
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .footer-note a { color: var(--accent2); }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <h1>Antiquity of the Hindu Calendar</h1>
@@ -180,12 +18,13 @@
 
   <div class="layout">
     <div class="canvas-wrap">
-      <canvas id="sky" width="720" height="720"></canvas>
+      <canvas id="sky" width="720" height="720" role="img"
+        aria-label="Diagram of the 27 nakshatras and 12 rashis with the equinoxes and solstices shifting by precession. The details are given in the text panel."></canvas>
       <div id="fallback" class="fallback" style="display:none;">
         Diagram did not load.<br>
-        Please open this file in <strong>Chrome, Firefox, Edge or Safari</strong><br>
-        (not in a text editor or file-preview app).
+        Please open this file in <strong>Chrome, Firefox, Edge or Safari</strong>.
       </div>
+      <noscript><div class="fallback">This tool needs JavaScript to draw the diagram.</div></noscript>
       <div class="legend">
         <span class="leg-nak">Nakshatras (27)</span>
         <span class="leg-rashi">Rashis (12)</span>
@@ -196,24 +35,23 @@
 
     <div class="controls">
       <div class="ctrl-group">
-        <label>Julian / Gregorian Year</label>
+        <label for="yearInput">Year (negative = BCE)</label>
         <div class="year-row">
-          <input type="number" id="yearInput" value="490" step="1">
-          <input type="range" id="yearSlider" min="-7000" max="3000" value="490">
+          <input type="number" id="yearInput" value="490" step="1" min="-7000" max="3000">
+          <input type="range" id="yearSlider" min="-7000" max="3000" value="490" aria-label="Year slider">
         </div>
       </div>
 
       <div class="ctrl-group">
-        <label>Epoch (zero ayanāṃśa year)</label>
+        <label for="epoch">Epoch (zero ayanāṃśa year)</label>
         <select id="epoch">
           <option value="285">Lahiri (≈ 285 CE) – modern</option>
           <option value="490" selected>Sūrya Siddhānta (≈ 490 CE) – classical</option>
-          <option value="-148">Varāhamihira (148 BCE – VE at 0° Aśvinī / Meṣa)</option>
         </select>
       </div>
 
       <div class="ctrl-group">
-        <label>Precession rate</label>
+        <label for="rate">Precession rate</label>
         <select id="rate">
           <option value="50" selected>50″ / year (standard)</option>
           <option value="50.29">50.29″ / year (modern mean)</option>
@@ -222,14 +60,13 @@
       </div>
 
       <div class="ctrl-group">
-        <label>Quick jumps (Tilak / Vedic references)</label>
+        <span class="group-label">Quick jumps (Tilak / Vedic references)</span>
         <div class="presets">
           <button data-y="490" data-ep="490">Zero ayanāṃśa (Sūrya)</button>
           <button data-y="285" data-ep="285">Zero ayanāṃśa (Lahiri)</button>
-          <button data-y="-148" data-ep="-148">Zero ayanāṃśa (Varāhamihira)</button>
           <button data-y="-1180" data-ep="490">Vedāṅga Jyotiṣa</button>
           <button data-y="-2150" data-ep="490">Taittirīya Saṃhitā</button>
-          <button data-y="-4330" data-ep="490">Antiquity (Mṛgaśīrṣa)</button>
+          <button data-y="-4000" data-ep="490">Antiquity (Mṛgaśīrṣa)</button>
           <button data-y="-6000" data-ep="490">Remote Antiquity (Punarvasu)</button>
           <button data-y="2026" data-ep="285">Present day</button>
           <button data-y="0" data-ep="490">Year 0</button>
@@ -241,391 +78,25 @@
         <button id="resetBtn">Reset</button>
       </div>
 
-      <div class="info-box" id="infoBox">
-        Loading…
-      </div>
+      <div class="info-box" id="infoBox" aria-live="polite">Loading…</div>
     </div>
   </div>
 
   <div class="footer-note">
-    <p>Recreated from the GeoGebra model by Kishore S Kumar (<a href="https://www.geogebra.org/m/hPzeVrAD" target="_blank">original</a>).
+    <p>Recreated from the GeoGebra model by Kishore S Kumar (<a href="https://www.geogebra.org/m/hPzeVrAD" target="_blank" rel="noopener">original</a>).
     Based on arguments in Bal Gangadhar Tilak’s <em>The Orion</em> (1893).
     The outer ring shows the 27 Nakṣatras (star mansions, each 13°20′).
     The middle ring shows the 12 Rāśis (zodiac mansions / signs, each 30°).
-    Equinoxes and solstices precess westward relative to the fixed stars at ~50″ per year.
-    <strong>Varāhamihira</strong> epoch sets zero ayanāṃśa at 148 BCE, so the Vernal Equinox falls at 0° Aśvinī / Meṣa in that year.
-    Positive years = CE, negative = BCE.</p>
+    Equinoxes and solstices precess westward relative to the fixed stars at ~50″ per year.</p>
+    <p>Notes: positive years = CE, negative = BCE; the one-year ambiguity around year 0 changes the result by only ~0.014°.
+    The Lahiri (285 CE) and Sūrya Siddhānta (490 CE) epochs follow the source model.
+    Preset dates are illustrative and depend on the chosen epoch and precession rate.</p>
+    <p class="copyright">© 2026 Soghal Ramprasad. All rights reserved. This is a Soghal Ramprasad tool.</p>
   </div>
 
-<script>
-const canvas = document.getElementById('sky');
-const ctx = canvas.getContext('2d');
-const W = canvas.width;
-const H = canvas.height;
-const CX = W / 2;
-const CY = H / 2;
-
-// Nakshatras – order starting from Aśvinī at 0° sidereal
-const NAKSHATRAS = [
-  "Aśvinī", "Bharaṇī", "Kṛttikā", "Rohiṇī", "Mṛgaśīrṣa",
-  "Ārdrā", "Punarvasu", "Puṣya", "Āśleṣā", "Maghā",
-  "Pūrva Phalgunī", "Uttara Phalgunī", "Hasta", "Citrā", "Svātī",
-  "Viśākhā", "Anurādhā", "Jyeṣṭhā", "Mūla", "Pūrvāṣāḍhā",
-  "Uttarāṣāḍhā", "Śravaṇa", "Dhaniṣṭhā", "Śatabhiṣaj", "Pūrva Bhādrapadā",
-  "Uttara Bhādrapadā", "Revatī"
-];
-
-// Short labels used in the original model
-const NAK_SHORT = [
-  "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashirsha",
-  "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha",
-  "P Phalguni", "U Phalguni", "Hasta", "Chitra", "Swati",
-  "Vishakha", "Anuradha", "Jyeshtha", "Mula", "P Ashadha",
-  "U Ashadha", "Shravana", "Dhanishtha", "Shatabhisha", "P Bhadrapada",
-  "U Bhadrapada", "Revati"
-];
-
-const RASHIS = [
-  { name: "Meṣa", eng: "Aries", start: 0 },
-  { name: "Vṛṣabha", eng: "Taurus", start: 30 },
-  { name: "Mithuna", eng: "Gemini", start: 60 },
-  { name: "Karka", eng: "Cancer", start: 90 },
-  { name: "Siṃha", eng: "Leo", start: 120 },
-  { name: "Kanyā", eng: "Virgo", start: 150 },
-  { name: "Tulā", eng: "Libra", start: 180 },
-  { name: "Vṛścika", eng: "Scorpio", start: 210 },
-  { name: "Dhanu", eng: "Sagittarius", start: 240 },
-  { name: "Makara", eng: "Capricorn", start: 270 },
-  { name: "Kumbha", eng: "Aquarius", start: 300 },
-  { name: "Mīna", eng: "Pisces", start: 330 }
-];
-
-let year = 490;
-let epoch = 490;          // year of zero ayanamsa
-let rateArcsec = 50;      // arcseconds per year
-let animating = false;
-let animId = null;
-
-function ayanamsa(y) {
-  // degrees: positive ayanamsa means tropical longitude = sidereal + ayanamsa
-  // Equinox has precessed westward, so the vernal equinox point is at negative sidereal longitude
-  // Zero ayanamsa years:
-  //   Lahiri ≈ 285 CE, Sūrya Siddhānta ≈ 490 CE, Varāhamihira = 148 BCE
-  return (y - epoch) * (rateArcsec / 3600);
-}
-
-function degToRad(d) { return d * Math.PI / 180; }
-
-function polar(r, deg) {
-  // 0° at right (east), counterclockwise for standard math, but sky diagrams often put 0° at top or right.
-  // For zodiac we put 0° (Mesha) at the right (3 o'clock) and go counterclockwise (standard ecliptic).
-  const rad = degToRad(deg);
-  return {
-    x: CX + r * Math.cos(rad),
-    y: CY - r * Math.sin(rad)
-  };
-}
-
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-
-  const ay = ayanamsa(year); // current ayanamsa in degrees
-  // The fixed stars (Nakshatra / Rashi boundaries) are fixed on the canvas.
-  // The four cardinal points of the tropical year (equinoxes & solstices) move.
-  // Vernal equinox is at tropical longitude 0°. Its sidereal longitude is -ay.
-  // So on the fixed star map the VE appears at angle = -ay.
-
-  const R_outer = 310;   // outer circle (Nakshatras)
-  const R_rashi = 250;   // Rashi ring
-  const R_inner = 190;   // ecliptic path
-  const R_label = 335;   // Nakshatra labels
-
-  // Background circle
-  ctx.beginPath();
-  ctx.arc(CX, CY, R_outer + 20, 0, Math.PI * 2);
-  ctx.fillStyle = '#0b1018';
-  ctx.fill();
-
-  // Draw Rashi sectors (background)
-  for (let i = 0; i < 12; i++) {
-    const start = RASHIS[i].start;
-    const end = start + 30;
-    ctx.beginPath();
-    ctx.moveTo(CX, CY);
-    ctx.arc(CX, CY, R_rashi, degToRad(-start), degToRad(-end), true);
-    ctx.closePath();
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(129,199,132,0.08)' : 'rgba(129,199,132,0.04)';
-    ctx.fill();
-  }
-
-  // Outer ring
-  ctx.beginPath();
-  ctx.arc(CX, CY, R_outer, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,183,77,0.35)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Rashi ring
-  ctx.beginPath();
-  ctx.arc(CX, CY, R_rashi, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(129,199,132,0.4)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Inner ecliptic
-  ctx.beginPath();
-  ctx.arc(CX, CY, R_inner, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-  ctx.setLineDash([4, 4]);
-  ctx.lineWidth = 1;
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Radial lines for Nakshatras (every 13°20')
-  for (let i = 0; i < 27; i++) {
-    const ang = i * (360 / 27);
-    const p1 = polar(R_inner - 10, ang);
-    const p2 = polar(R_outer, ang);
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.strokeStyle = 'rgba(255,183,77,0.18)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // Radial lines for Rashis (every 30°)
-  for (let i = 0; i < 12; i++) {
-    const ang = i * 30;
-    const p1 = polar(R_inner - 20, ang);
-    const p2 = polar(R_rashi, ang);
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.strokeStyle = 'rgba(129,199,132,0.35)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-
-  // Nakshatra labels
-  ctx.font = '11px system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i < 27; i++) {
-    const mid = i * (360 / 27) + (360 / 54);
-    const p = polar(R_label, mid);
-    ctx.fillStyle = '#ffb74d';
-    ctx.fillText(NAK_SHORT[i], p.x, p.y);
-  }
-
-  // Rashi labels (inner side of the rashi ring)
-  ctx.font = 'bold 12px system-ui, sans-serif';
-  for (let i = 0; i < 12; i++) {
-    const mid = RASHIS[i].start + 15;
-    const p = polar(R_rashi - 28, mid);
-    ctx.fillStyle = '#81c784';
-    ctx.fillText(RASHIS[i].name, p.x, p.y);
-    // English under
-    ctx.font = '9px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(129,199,132,0.7)';
-    const p2 = polar(R_rashi - 42, mid);
-    ctx.fillText(RASHIS[i].eng, p2.x, p2.y);
-    ctx.font = 'bold 12px system-ui, sans-serif';
-  }
-
-  // Cardinal points – tropical positions projected onto sidereal map
-  // Vernal Equinox (tropical 0°) → sidereal longitude = -ay
-  // Summer Solstice (tropical 90°) → -ay + 90
-  // Autumnal Equinox (tropical 180°) → -ay + 180
-  // Winter Solstice (tropical 270°) → -ay + 270
-
-  const points = [
-    { name: 'Vernal Equinox', lon: -ay, color: '#ef5350', r: 8 },
-    { name: 'Summer Solstice', lon: -ay + 90, color: '#ab47bc', r: 8 },
-    { name: 'Autumnal Equinox', lon: -ay + 180, color: '#ef5350', r: 8 },
-    { name: 'Winter Solstice', lon: -ay + 270, color: '#ab47bc', r: 8 }
-  ];
-
-  // Draw the moving ecliptic “square” (connecting the four points)
-  ctx.beginPath();
-  points.forEach((pt, idx) => {
-    const p = polar(R_inner, pt.lon);
-    if (idx === 0) ctx.moveTo(p.x, p.y);
-    else ctx.lineTo(p.x, p.y);
-  });
-  ctx.closePath();
-  ctx.strokeStyle = 'rgba(239,83,80,0.35)';
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([6, 4]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Draw the points and labels
-  points.forEach(pt => {
-    const p = polar(R_inner, pt.lon);
-    // line from centre
-    ctx.beginPath();
-    ctx.moveTo(CX, CY);
-    ctx.lineTo(p.x, p.y);
-    ctx.strokeStyle = pt.color + '55';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // dot
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, pt.r, 0, Math.PI * 2);
-    ctx.fillStyle = pt.color;
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // label
-    const labelR = R_inner + 35;
-    const lp = polar(labelR, pt.lon);
-    ctx.font = 'bold 11px system-ui, sans-serif';
-    ctx.fillStyle = pt.color;
-    ctx.textAlign = 'center';
-    ctx.fillText(pt.name, lp.x, lp.y);
-  });
-
-  // Centre Earth
-  ctx.beginPath();
-  ctx.arc(CX, CY, 14, 0, Math.PI * 2);
-  ctx.fillStyle = '#4fc3f7';
-  ctx.fill();
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.font = 'bold 10px system-ui';
-  ctx.fillStyle = '#0b1018';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Earth', CX, CY);
-
-  // Title inside
-  ctx.font = '13px system-ui';
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  ctx.fillText('Precession of the Equinoxes', CX, CY + 40);
-
-  // Year badge
-  ctx.font = 'bold 16px system-ui';
-  ctx.fillStyle = '#f0a500';
-  const yearLabel = year > 0 ? year + ' CE' : (year === 0 ? 'Year 0' : Math.abs(year) + ' BCE');
-  ctx.fillText(yearLabel, CX, 36);
-
-  updateInfo();
-}
-
-function updateInfo() {
-  const ay = ayanamsa(year);
-  const veSidereal = ((-ay % 360) + 360) % 360; // 0–360
-  const nakIdx = Math.floor(veSidereal / (360 / 27));
-  const nakDeg = veSidereal % (360 / 27);
-  const rashiIdx = Math.floor(veSidereal / 30);
-  const rashiDeg = veSidereal % 30;
-
-  let epochLabel;
-  if (epoch === -148) {
-    epochLabel = 'Varāhamihira (148 BCE – VE at 0° Aśvinī/Meṣa)';
-  } else if (epoch === 285) {
-    epochLabel = 'Lahiri (≈285 CE)';
-  } else {
-    epochLabel = 'Sūrya Siddhānta (≈490 CE)';
-  }
-
-  const box = document.getElementById('infoBox');
-  box.innerHTML = `
-    <strong>Year:</strong> ${year > 0 ? year + ' CE' : (year === 0 ? '0' : Math.abs(year) + ' BCE')}<br>
-    <strong>Epoch:</strong> ${epochLabel}<br>
-    <strong>Ayanāṃśa:</strong> ${ay.toFixed(2)}°<br>
-    <strong>Vernal Equinox</strong> is at sidereal longitude <strong>${veSidereal.toFixed(1)}°</strong><br>
-    → inside <strong>${NAK_SHORT[nakIdx]}</strong> (Nakṣatra)<br>
-    → inside <strong>${RASHIS[rashiIdx].name} (${RASHIS[rashiIdx].eng})</strong> at ${rashiDeg.toFixed(1)}°
-  `;
-}
-
-// Controls
-const yearInput = document.getElementById('yearInput');
-const yearSlider = document.getElementById('yearSlider');
-const epochSel = document.getElementById('epoch');
-const rateSel = document.getElementById('rate');
-
-function setYear(y) {
-  year = Math.round(Number(y));
-  yearInput.value = year;
-  yearSlider.value = year;
-  draw();
-}
-
-yearInput.addEventListener('change', e => setYear(e.target.value));
-yearSlider.addEventListener('input', e => setYear(e.target.value));
-epochSel.addEventListener('change', e => {
-  epoch = Number(e.target.value);
-  draw();
-});
-rateSel.addEventListener('change', e => {
-  rateArcsec = Number(e.target.value);
-  draw();
-});
-
-document.querySelectorAll('.presets button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.ep) {
-      epoch = Number(btn.dataset.ep);
-      epochSel.value = epoch;
-    }
-    setYear(btn.dataset.y);
-  });
-});
-
-document.getElementById('resetBtn').addEventListener('click', () => {
-  animating = false;
-  cancelAnimationFrame(animId);
-  epoch = 490;
-  epochSel.value = 490;
-  rateArcsec = 50;
-  rateSel.value = 50;
-  setYear(490);
-});
-
-document.getElementById('animateBtn').addEventListener('click', () => {
-  if (animating) {
-    animating = false;
-    cancelAnimationFrame(animId);
-    document.getElementById('animateBtn').textContent = 'Animate Precession';
-    return;
-  }
-  animating = true;
-  document.getElementById('animateBtn').textContent = 'Stop Animation';
-  const start = year;
-  const target = year < 2000 ? 3000 : -6000;
-  const step = target > start ? 15 : -15;
-  function tick() {
-    if (!animating) return;
-    year += step;
-    if ((step > 0 && year >= target) || (step < 0 && year <= target)) {
-      year = target;
-      animating = false;
-      document.getElementById('animateBtn').textContent = 'Animate Precession';
-    }
-    yearInput.value = year;
-    yearSlider.value = year;
-    draw();
-    if (animating) animId = requestAnimationFrame(tick);
-  }
-  animId = requestAnimationFrame(tick);
-});
-
-// Initial draw + safety check
-try {
-  if (!canvas || !ctx) throw new Error('Canvas not available');
-  draw();
-} catch (err) {
-  console.error(err);
-  var fb = document.getElementById('fallback');
-  if (fb) fb.style.display = 'block';
-}
-</script>
+  <script src="js/data.js"></script>
+  <script src="js/astro.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
