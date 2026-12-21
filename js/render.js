@@ -5,6 +5,12 @@ const LOGICAL = 720;            // drawing coordinate space
 const C = LOGICAL / 2;
 const R_OUTER = 310, R_RASHI = 250, R_INNER = 190, R_NAK_LABEL = 335;
 const R_CARDINAL_LABEL = 158;   // inside the ecliptic circle, clear of the rāśi labels
+const RAD = Math.PI / 180;
+
+// Seasons model (seasons.html sets <body data-model="seasons">)
+const SHOW_SEASONS = document.body.dataset.model === 'seasons';
+const R_SEASON = 92, SEASON_W = 22;    // ṛtu band (81–103), clear of the widest cardinal label at R_CARDINAL_LABEL
+const R_APSIS_LABEL = 62;              // between Earth and the ṛtu band
 
 // Colours come from CSS custom properties (css/style.css) so the palette lives in one place.
 let THEME = {};
@@ -12,7 +18,8 @@ function loadTheme() {
   const cs = getComputedStyle(document.documentElement);
   const get = n => cs.getPropertyValue('--' + n).trim();
   THEME = {};
-  ['canvas-bg', 'ring', 'nak', 'rashi', 'earth', 'eq', 'sol', 'accent', 'text'].forEach(n => { THEME[n] = get(n); });
+  ['canvas-bg', 'ring', 'nak', 'rashi', 'earth', 'eq', 'sol', 'accent', 'text', 'apsis',
+   'rtu1', 'rtu2', 'rtu3', 'rtu4', 'rtu5', 'rtu6'].forEach(n => { THEME[n] = get(n); });
 }
 function alpha(hex, a) {
   const h = hex.replace('#', '');
@@ -42,6 +49,28 @@ function haloText(ctx, text, x, y, fill) {
   ctx.strokeText(text, x, y);
   ctx.fillStyle = fill;
   ctx.fillText(text, x, y);
+}
+
+// Text centred at a point and laid along the circle's tangent, turned so it never reads upside down.
+function arcText(ctx, text, r, deg, fill) {
+  const d = norm360(deg);
+  const p = polar(C, C, r, d);
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate((90 - d) * RAD + (d > 180 ? Math.PI : 0));
+  haloText(ctx, text, 0, 0, fill);
+  ctx.restore();
+}
+
+function diamond(ctx, x, y, size, fill, stroke, filled) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - size); ctx.lineTo(x + size, y); ctx.lineTo(x, y + size); ctx.lineTo(x - size, y);
+  ctx.closePath();
+  ctx.fillStyle = filled ? fill : stroke;
+  ctx.fill();
+  ctx.strokeStyle = filled ? stroke : fill;
+  ctx.lineWidth = 2;
+  ctx.stroke();
 }
 
 function drawSky(ctx, state, view) {
@@ -103,7 +132,39 @@ function drawSky(ctx, state, view) {
     { name: 'Winter Solstice',  short: 'WS', lon: -ay + 270, color: THEME.sol }
   ];
 
+  // Six ṛtus, 60° each from the winter solstice, moving with it
+  const ws = -ay + 270;
+  if (SHOW_SEASONS) {
+    RTUS.forEach((r, i) => {
+      const a0 = ws + i * 60;
+      ctx.beginPath();
+      ctx.arc(C, C, R_SEASON, -a0 * RAD, -(a0 + 60) * RAD, true);
+      ctx.strokeStyle = alpha(THEME[r.key], 0.42);
+      ctx.lineWidth = SEASON_W;
+      ctx.stroke();
+    });
+    for (let i = 0; i < 6; i++) spoke(R_SEASON - SEASON_W / 2, R_SEASON + SEASON_W / 2, ws + i * 60, THEME['canvas-bg'], 2);
+  }
+
+  // Perihelion and aphelion: the Sun's position on the ecliptic at Earth's nearest and farthest point
+  const periTrop = perihelionTropical(state.year, state.rate);
+  const apsides = [
+    { name: 'Perihelion', short: 'Peri', lon: periTrop - ay,       filled: true },
+    { name: 'Aphelion',   short: 'Aph',  lon: periTrop - ay + 180, filled: false }
+  ];
+
   // Marker lines are drawn before any text, so label halos can mask them.
+  if (SHOW_SEASONS) {
+    const a = polar(C, C, R_INNER, apsides[0].lon), b = polar(C, C, R_INNER, apsides[1].lon);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.strokeStyle = alpha(THEME.apsis, 0.55);
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([2, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
   ctx.beginPath();
   points.forEach((pt, i) => {
     const p = polar(C, C, R_INNER, pt.lon);
@@ -167,6 +228,21 @@ function drawSky(ctx, state, view) {
     haloText(ctx, view.compact ? pt.short : pt.name, lp.x, lp.y, pt.color);
   });
 
+  if (SHOW_SEASONS) {
+    ctx.font = font('bold', 11, 10);
+    RTUS.forEach((r, i) => arcText(ctx, r.name, R_SEASON, ws + i * 60 + 30, THEME[r.key]));
+
+    apsides.forEach(ap => {
+      const p = polar(C, C, R_INNER, ap.lon);
+      diamond(ctx, p.x, p.y, 6.5, THEME.apsis, THEME['canvas-bg'], ap.filled);
+    });
+    ctx.font = font('bold', 10, 10);
+    apsides.forEach(ap => {
+      const lp = polar(C, C, R_APSIS_LABEL, ap.lon);
+      haloText(ctx, view.compact ? ap.short : ap.name, lp.x, lp.y, THEME.apsis);
+    });
+  }
+
   // Centre
   ctx.beginPath();
   ctx.arc(C, C, 20, 0, Math.PI * 2);
@@ -179,6 +255,8 @@ function drawSky(ctx, state, view) {
     ctx.font = font('bold', 10, 10);
     ctx.fillStyle = THEME['canvas-bg'];
     ctx.fillText('Earth', C, C);
+  }
+  if (!view.compact && !SHOW_SEASONS) {
     ctx.font = font('', 13, 13);
     haloText(ctx, 'Precession of the Equinoxes', C, C + 44, THEME.text);
   }
@@ -197,5 +275,32 @@ function renderInfo(box, state) {
     <strong>Vernal Equinox</strong> is at sidereal longitude <strong>${ve.toFixed(1)}°</strong><br>
     → inside <strong>${NAKSHATRAS[loc.nakIdx]}</strong> (Nakṣatra)<br>
     → inside <strong>${RASHIS[loc.rashiIdx].name} (${RASHIS[loc.rashiIdx].eng})</strong> at ${loc.rashiDeg.toFixed(1)}°
+  `;
+  if (SHOW_SEASONS) box.innerHTML += seasonsInfo(state, ay);
+}
+
+function seasonsInfo(state, ay) {
+  const where = lon => {
+    const l = locateLongitude(lon);
+    return `${NAKSHATRAS[l.nakIdx]} / ${RASHIS[l.rashiIdx].name}`;
+  };
+  const ws = norm360(-ay + 270);
+  const periTrop = norm360(perihelionTropical(state.year, state.rate));
+  const periSid = norm360(periTrop - ay);
+  const sep = signed180(periTrop - 270);
+  const rows = RTUS.map((r, i) => {
+    const start = norm360(ws + i * 60);
+    return `<tr title="${r.eng}"><td><span class="swatch" style="background:var(--${r.key})"></span>${r.name}</td>`
+         + `<td>${start.toFixed(1)}°</td><td>${NAKSHATRAS[locateLongitude(start).nakIdx]}</td></tr>`;
+  }).join('');
+  return `
+    <hr>
+    <strong>Winter Solstice</strong> at sidereal ${ws.toFixed(1)}° → ${where(ws)}<br>
+    <strong>Perihelion</strong>: tropical ${periTrop.toFixed(1)}°, sidereal ${periSid.toFixed(1)}° (${where(periSid)})<br>
+    → ${Math.abs(sep).toFixed(1)}° ${sep >= 0 ? 'after' : 'before'} the Winter Solstice
+    <table class="rtu-table">
+      <thead><tr><th>Ṛtu begins</th><th>at</th><th>in Nakṣatra</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
   `;
 }

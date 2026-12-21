@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/hindu_calendar_precession.html" }
+    { "source": "/", "destination": "/hindu_calendar_precession.html" },
+    { "source": "/seasons", "destination": "/seasons.html" }
   ]
 }

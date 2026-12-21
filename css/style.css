@@ -168,3 +168,30 @@ button.primary:hover { background: #e0b261; border-color: #e0b261; }
 .footer-note p + p { margin-top: 8px; }
 .footer-note a { color: var(--link); }
 .copyright { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* --- Seasons model (seasons.html) --- */
+:root {
+  --apsis: #e39bd4;      /* perihelion / aphelion */
+  /* six ṛtus, muted so the moving markers stay the strongest colours */
+  --rtu1: #9db4d6;       /* Śiśira – late winter */
+  --rtu2: #93c48b;       /* Vasanta – spring */
+  --rtu3: #e3b866;       /* Grīṣma – summer */
+  --rtu4: #63b7b0;       /* Varṣā – monsoon */
+  --rtu5: #d9937f;       /* Śarad – autumn */
+  --rtu6: #a99ad2;       /* Hemanta – early winter */
+}
+.leg-apsis::before { background: var(--apsis); border-radius: 1px !important; transform: rotate(45deg) scale(0.85); }
+.leg-rtu1::before { background: var(--rtu1); }
+.leg-rtu2::before { background: var(--rtu2); }
+.leg-rtu3::before { background: var(--rtu3); }
+.leg-rtu4::before { background: var(--rtu4); }
+.leg-rtu5::before { background: var(--rtu5); }
+.leg-rtu6::before { background: var(--rtu6); }
+.info-box hr { border: 0; border-top: 1px solid var(--border); margin: 10px 0; }
+.rtu-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.8rem; }
+.rtu-table th { text-align: left; font-weight: 600; color: var(--accent); padding: 2px 4px 4px 0; }
+.rtu-table td { padding: 2px 4px 2px 0; white-space: nowrap; }
+.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.model-nav { font-size: 0.85rem; margin: -10px 0 18px; }
+.model-nav a { color: var(--link); }
+.model-nav .current { color: var(--accent); font-weight: 600; }

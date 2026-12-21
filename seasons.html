@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  Antiquity of the Hindu Calendar – Ayanamsha Adjusted Model with Seasons
+  © 2026 Soghal Ramprasad. All rights reserved.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Soghal Ramprasad">
+<meta name="copyright" content="© 2026 Soghal Ramprasad. All rights reserved.">
+<title>Ayanamsha Adjusted Model with Seasons – Antiquity of the Hindu Calendar</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-model="seasons">
+  <h1>Ayanamsha Adjusted Model with Seasons</h1>
+  <p class="subtitle">Antiquity of the Hindu Calendar · Precession of the Equinoxes, the six Ṛtus, Perihelion &amp; Aphelion against Nakshatras (Star Mansions) &amp; Rashis (Zodiac Mansions)</p>
+  <p class="model-nav"><a href="hindu_calendar_precession.html">← Basic model</a> · <span class="current">Ayanamsha adjusted model with seasons</span></p>
+
+  <div class="layout">
+    <div class="canvas-wrap">
+      <canvas id="sky" width="720" height="720" role="img"
+        aria-label="Diagram of the 27 nakshatras and 12 rashis with the equinoxes, solstices, six seasons, perihelion and aphelion shifting by precession. The details are given in the text panel."></canvas>
+      <div id="fallback" class="fallback" style="display:none;">
+        Diagram did not load.<br>
+        Please open this file in <strong>Chrome, Firefox, Edge or Safari</strong>.
+      </div>
+      <noscript><div class="fallback">This tool needs JavaScript to draw the diagram.</div></noscript>
+      <div class="legend">
+        <span class="leg-nak">Nakshatras (27, numbered on small screens)</span>
+        <span class="leg-rashi">Rashis (12)</span>
+        <span class="leg-eq">Equinoxes (VE, AE)</span>
+        <span class="leg-sol">Solstices (SS, WS)</span>
+        <span class="leg-apsis">Perihelion (filled) / Aphelion (open)</span>
+      </div>
+      <div class="legend">
+        <span class="leg-rtu1">Śiśira – late winter</span>
+        <span class="leg-rtu2">Vasanta – spring</span>
+        <span class="leg-rtu3">Grīṣma – summer</span>
+        <span class="leg-rtu4">Varṣā – monsoon</span>
+        <span class="leg-rtu5">Śarad – autumn</span>
+        <span class="leg-rtu6">Hemanta – early winter</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-group">
+        <label for="yearInput">Year (negative = BCE)</label>
+        <div class="year-row">
+          <input type="number" id="yearInput" value="490" step="1" min="-7000" max="3000">
+          <input type="range" id="yearSlider" min="-7000" max="3000" value="490" aria-label="Year slider">
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label for="epoch">Epoch (zero ayanāṃśa year)</label>
+        <select id="epoch">
+          <option value="285">Lahiri (≈ 285 CE) – modern</option>
+          <option value="490" selected>Sūrya Siddhānta (≈ 490 CE) – classical</option>
+          <option value="-148">Varāhamihira (148 BCE – VE at 0° Aśvinī / Meṣa)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <label for="rate">Precession rate</label>
+        <select id="rate">
+          <option value="50" selected>50″ / year (standard)</option>
+          <option value="50.29">50.29″ / year (modern mean)</option>
+          <option value="48">48″ / year (older estimate)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="group-label">Quick jumps (Tilak / Vedic references)</span>
+        <div class="presets">
+          <button data-y="490" data-ep="490">Zero ayanāṃśa (Sūrya)</button>
+          <button data-y="285" data-ep="285">Zero ayanāṃśa (Lahiri)</button>
+          <button data-y="-148" data-ep="-148">Zero ayanāṃśa (Varāhamihira)</button>
+          <button data-y="-1180" data-ep="490">Vedāṅga Jyotiṣa</button>
+          <button data-y="-2150" data-ep="490">Taittirīya Saṃhitā</button>
+          <button data-y="-4000" data-ep="490">Antiquity (Mṛgaśīrṣa)</button>
+          <button data-y="-6000" data-ep="490">Remote Antiquity (Punarvasu)</button>
+          <button data-y="2026" data-ep="285">Present day</button>
+          <button data-y="0" data-ep="490">Year 0</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="primary" id="animateBtn">Animate Precession</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <div class="info-box" id="infoBox" aria-live="polite">Loading…</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <p>Based on arguments in Bal Gangadhar Tilak’s <em>The Orion</em> (1893).
+    The outer ring shows the 27 Nakṣatras (star mansions, each 13°20′).
+    The middle ring shows the 12 Rāśis (zodiac mansions / signs, each 30°).
+    Equinoxes and solstices precess westward relative to the fixed stars at ~50″ per year.</p>
+    <p>The inner coloured band shows the six traditional Indian ṛtus (Śiśira, Vasanta, Grīṣma, Varṣā, Śarad, Hemanta), each 60° of the Sun’s path.
+    They begin at the <strong>Winter Solstice</strong> with Śiśira, so they move with the solstices against the Nakṣatras and Rāśis.</p>
+    <p><strong>Perihelion</strong> and <strong>Aphelion</strong> mark where the Sun appears when the Earth is nearest to and farthest from it.
+    The Sun’s longitude at perihelion was 282.94° at J2000 (about 13° after the Winter Solstice, in early January).
+    Against the equinoxes it advances at the precession rate plus ~11.6″ per year of apsidal precession, so against the fixed stars it drifts only ~11.6″ per year (one circuit in ~112,000 years).</p>
+    <p>Notes: positive years = CE, negative = BCE; the one-year ambiguity around year 0 changes the result by only ~0.014°.
+    The Lahiri (285 CE) and Sūrya Siddhānta (490 CE) epochs follow the source model.
+    The Varāhamihira epoch sets zero ayanāṃśa at 148 BCE, so the Vernal Equinox falls at 0° Aśvinī / Meṣa in that year. It is an addition to the source model and has not been independently verified.
+    Preset dates are illustrative and depend on the chosen epoch and precession rate.</p>
+    <p class="copyright">© 2026 Soghal Ramprasad. All rights reserved. This is a Soghal Ramprasad tool.</p>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/astro.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

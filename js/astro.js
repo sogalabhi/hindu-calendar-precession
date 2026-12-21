@@ -33,3 +33,12 @@ function polar(cx, cy, r, deg) {
   const rad = deg * Math.PI / 180;
   return { x: cx + r * Math.cos(rad), y: cy - r * Math.sin(rad) };
 }
+
+// Sun's tropical longitude at perihelion. It advances against the equinox at
+// (axial + apsidal) rate, so against the fixed stars it drifts only at the apsidal rate.
+function perihelionTropical(year, rateArcsec) {
+  return PERI_TROP_J2000 + (year - 2000) * (rateArcsec + APSIDAL_RATE) / 3600;
+}
+
+function norm360(d) { return ((d % 360) + 360) % 360; }
+function signed180(d) { return norm360(d + 180) - 180; }
