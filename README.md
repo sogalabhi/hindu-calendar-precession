@@ -21,12 +21,7 @@ The info panel reports the equinox's sidereal longitude and which nakṣatra and
 
 ## Ayanamsha adjusted model with seasons
 
-`seasons.html` (served at `/seasons`) is the same diagram with two additions:
-
-- **The six ṛtus** (Śiśira, Vasanta, Grīṣma, Varṣā, Śarad, Hemanta), each 60° of tropical longitude starting at the winter solstice, drawn as an inner band that moves with the solstices.
-- **Perihelion and aphelion**, the Sun's position when the Earth is nearest to and farthest from it. The Sun's tropical longitude at perihelion is 282.937° at J2000 and advances at the precession rate plus 11.6″/yr of apsidal precession, so against the stars it drifts only 11.6″/yr.
-
-The info panel adds the winter solstice's nakṣatra, the perihelion's position and separation from the winter solstice, and where each ṛtu begins.
+`seasons.html` (served at `/seasons`) is a standalone page supplied by the client, hosted as sent apart from display fixes (label overlaps, sharp drawing on high-density screens, the page width on phones) and the copyright notice. It adds the six ṛtus anchored to the winter solstice and the perihelion/aphelion to the diagram. It does not use the shared `css/` and `js/` files.
 
 ## Epoch options
 
@@ -53,7 +48,7 @@ Precession rates offered: 50″/yr (standard), 50.29″/yr (modern mean) and 48�
 
 ```
 hindu_calendar_precession.html   basic model (served at /)
-seasons.html                     ayanamsha adjusted model with seasons (served at /seasons)
+seasons.html                     ayanamsha adjusted model with seasons, standalone (served at /seasons)
 css/style.css                    theme (all colours are CSS variables)
 js/data.js                       nakṣatras, rāśis, epochs, constants
 js/astro.js                      ayanāṃśa and longitude math
