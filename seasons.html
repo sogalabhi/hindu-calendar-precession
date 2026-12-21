@@ -6,16 +6,17 @@
 <title>Ayanamsha Adjusted Model with Seasons – Antiquity of the Hindu Calendar</title>
 <style>
   :root {
-    --bg: #0f1419;
-    --card: #1a2332;
-    --text: #e7ecf3;
-    --muted: #8b9bb4;
-    --accent: #f0a500;
-    --accent2: #4fc3f7;
-    --rashi: #81c784;
-    --nak: #ffb74d;
-    --eq: #ef5350;
-    --sol: #ab47bc;
+    --bg: #000;
+    --card: #000;
+    --border: #2b3038;
+    --text: #fff;
+    --muted: #fff;
+    --accent: #d4a24c;
+    --accent2: #8fb4e0;
+    --rashi: #7e8ca3;
+    --nak: #fff;
+    --eq: #e8735a;
+    --sol: #6fb1e6;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -50,7 +51,7 @@
     border-radius: 12px;
     padding: 12px;
     position: relative;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
     min-height: 360px;
   }
   canvas {
@@ -60,13 +61,13 @@
     height: auto;
     aspect-ratio: 1 / 1;
     border-radius: 8px;
-    background: #0b1018;
+    background: #000;
     cursor: grab;
     margin: 0 auto;
   }
   canvas:active { cursor: grabbing; }
   .fallback {
-    color: #ffb74d;
+    color: var(--accent);
     padding: 24px 16px;
     text-align: center;
     font-size: 0.95rem;
@@ -79,7 +80,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
   }
   .ctrl-group label {
     display: block;
@@ -98,8 +99,8 @@
     width: 110px;
     padding: 8px 10px;
     border-radius: 6px;
-    border: 1px solid #2a3a4f;
-    background: #0f1724;
+    border: 1px solid var(--border);
+    background: #000;
     color: var(--text);
     font-size: 1rem;
     font-weight: 600;
@@ -111,22 +112,24 @@
   select, button {
     padding: 8px 12px;
     border-radius: 6px;
-    border: 1px solid #2a3a4f;
-    background: #0f1724;
+    border: 1px solid var(--border);
+    background: #000;
     color: var(--text);
     font-size: 0.9rem;
     cursor: pointer;
   }
   button {
-    background: linear-gradient(135deg, #2a3f5f, #1e2d45);
-    transition: background 0.15s;
+    background: #000;
+    transition: border-color 0.15s;
   }
-  button:hover { background: linear-gradient(135deg, #334d6e, #253752); }
+  button:hover { border-color: var(--accent); }
   button.primary {
-    background: linear-gradient(135deg, #c48a00, #a06e00);
-    border-color: #d4a017;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1a1305;
     font-weight: 600;
   }
+  button.primary:hover { background: #e0b261; border-color: #e0b261; }
   .presets {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -138,11 +141,7 @@
     text-align: left;
   }
   .info-box {
-    background: #0f1724;
-    border-radius: 8px;
-    padding: 12px;
     font-size: 0.85rem;
-    border-left: 3px solid var(--accent);
   }
   .info-box strong { color: var(--accent); }
   .legend {
@@ -166,9 +165,9 @@
   .leg-rashi::before { background: var(--rashi); }
   .leg-eq::before { background: var(--eq); }
   .leg-sol::before { background: var(--sol); }
-  .leg-season::before { background: #64b5f6; }
-  .leg-peri::before { background: #ffd54f; }
-  .leg-aph::before { background: #4dd0e1; }
+  .leg-season::before { background: #9db4d6; }
+  .leg-peri::before { background: #e39bd4; }
+  .leg-aph::before { background: #cfd98a; }
   .footer-note {
     max-width: 1200px;
     margin: 20px auto 0;
@@ -367,7 +366,7 @@ function sideLabel(text, r, deg, outward, color, lineH) {
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.lineWidth = 3;
-  ctx.strokeStyle = 'rgba(11,16,24,0.9)';
+  ctx.strokeStyle = 'rgba(0,0,0,0.92)';
   ctx.fillStyle = color;
   lines.forEach((line, i) => {
     const y = top + lineH * (i + 0.5);
@@ -394,7 +393,7 @@ function draw() {
   // Background circle
   ctx.beginPath();
   ctx.arc(CX, CY, R_outer + 20, 0, Math.PI * 2);
-  ctx.fillStyle = '#0b1018';
+  ctx.fillStyle = '#000';
   ctx.fill();
 
   // Draw Rashi sectors (background)
@@ -405,28 +404,28 @@ function draw() {
     ctx.moveTo(CX, CY);
     ctx.arc(CX, CY, R_rashi, degToRad(-start), degToRad(-end), true);
     ctx.closePath();
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(129,199,132,0.08)' : 'rgba(129,199,132,0.04)';
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(126,140,163,0.06)' : 'rgba(126,140,163,0.02)';
     ctx.fill();
   }
 
   // Outer ring
   ctx.beginPath();
   ctx.arc(CX, CY, R_outer, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,183,77,0.35)';
+  ctx.strokeStyle = 'rgba(126,140,163,0.45)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
   // Rashi ring
   ctx.beginPath();
   ctx.arc(CX, CY, R_rashi, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(129,199,132,0.4)';
+  ctx.strokeStyle = 'rgba(126,140,163,0.55)';
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
   // Inner ecliptic
   ctx.beginPath();
   ctx.arc(CX, CY, R_inner, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.strokeStyle = 'rgba(126,140,163,0.30)';
   ctx.setLineDash([4, 4]);
   ctx.lineWidth = 1;
   ctx.stroke();
@@ -440,7 +439,7 @@ function draw() {
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
     ctx.lineTo(p2.x, p2.y);
-    ctx.strokeStyle = 'rgba(255,183,77,0.18)';
+    ctx.strokeStyle = 'rgba(126,140,163,0.22)';
     ctx.lineWidth = 1;
     ctx.stroke();
   }
@@ -453,7 +452,7 @@ function draw() {
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
     ctx.lineTo(p2.x, p2.y);
-    ctx.strokeStyle = 'rgba(129,199,132,0.35)';
+    ctx.strokeStyle = 'rgba(126,140,163,0.55)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }
@@ -465,7 +464,7 @@ function draw() {
   for (let i = 0; i < 27; i++) {
     const mid = i * (360 / 27) + (360 / 54);
     const p = polar(R_label, mid);
-    ctx.fillStyle = '#ffb74d';
+    ctx.fillStyle = '#fff';
     ctx.fillText(NAK_SHORT[i], p.x, p.y);
   }
 
@@ -474,11 +473,11 @@ function draw() {
   for (let i = 0; i < 12; i++) {
     const mid = RASHIS[i].start + 15;
     const p = polar(R_rashi - 28, mid);
-    ctx.fillStyle = '#81c784';
+    ctx.fillStyle = '#7e8ca3';
     ctx.fillText(RASHIS[i].name, p.x, p.y);
     // English under
     ctx.font = '9px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(129,199,132,0.7)';
+    ctx.fillStyle = 'rgba(126,140,163,0.85)';
     ctx.fillText(RASHIS[i].eng, p.x, p.y + 12);
     ctx.font = 'bold 12px system-ui, sans-serif';
   }
@@ -490,10 +489,10 @@ function draw() {
   // Winter Solstice (tropical 270°) → -ay + 270
 
   const points = [
-    { name: 'Vernal Equinox', lon: -ay, color: '#ef5350', r: 8 },
-    { name: 'Summer Solstice', lon: -ay + 90, color: '#ab47bc', r: 8 },
-    { name: 'Autumnal Equinox', lon: -ay + 180, color: '#ef5350', r: 8 },
-    { name: 'Winter Solstice', lon: -ay + 270, color: '#ab47bc', r: 8 }
+    { name: 'Vernal Equinox', lon: -ay, color: '#e8735a', r: 8 },
+    { name: 'Summer Solstice', lon: -ay + 90, color: '#6fb1e6', r: 8 },
+    { name: 'Autumnal Equinox', lon: -ay + 180, color: '#e8735a', r: 8 },
+    { name: 'Winter Solstice', lon: -ay + 270, color: '#6fb1e6', r: 8 }
   ];
 
   // Perihelion & Aphelion with both axial and apsidal precession
@@ -502,8 +501,8 @@ function draw() {
   // → net motion on the star background is only the slow apsidal rate (~11.6″/yr).
   const periTrop = perihelionTropical(year);
   const orbitPoints = [
-    { name: 'Perihelion', lon: -ay + periTrop,       color: '#ffd54f', r: 7 },
-    { name: 'Aphelion',   lon: -ay + periTrop + 180, color: '#4dd0e1', r: 7 }
+    { name: 'Perihelion', lon: -ay + periTrop,       color: '#e39bd4', r: 7 },
+    { name: 'Aphelion',   lon: -ay + periTrop + 180, color: '#cfd98a', r: 7 }
   ];
 
   // Six Indian ṛtus (seasons) anchored to Winter Solstice.
@@ -512,12 +511,12 @@ function draw() {
   //   Śiśira → Vasanta → Grīṣma → Varṣā → Śarad → Hemanta
   const ws = -ay + 270; // Winter Solstice on the sidereal map
   const seasons = [
-    { name: 'Śiśira',  eng: 'Late Winter',  start: ws,       color: 'rgba(144,202,249,0.55)', text: '#90caf9' },
-    { name: 'Vasanta', eng: 'Spring',       start: ws + 60,  color: 'rgba(129,199,132,0.55)', text: '#81c784' },
-    { name: 'Grīṣma',  eng: 'Summer',       start: ws + 120, color: 'rgba(255,183,77,0.55)',  text: '#ffb74d' },
-    { name: 'Varṣā',   eng: 'Monsoon',      start: ws + 180, color: 'rgba(77,182,172,0.55)',  text: '#4db6ac' },
-    { name: 'Śarad',   eng: 'Autumn',       start: ws + 240, color: 'rgba(255,138,101,0.55)', text: '#ff8a65' },
-    { name: 'Hemanta', eng: 'Early Winter', start: ws + 300, color: 'rgba(121,134,203,0.55)', text: '#7986cb' }
+    { name: 'Śiśira',  eng: 'Late Winter',  start: ws,       color: 'rgba(157,180,214,0.42)', text: '#9db4d6' },
+    { name: 'Vasanta', eng: 'Spring',       start: ws + 60,  color: 'rgba(147,196,139,0.42)', text: '#93c48b' },
+    { name: 'Grīṣma',  eng: 'Summer',       start: ws + 120, color: 'rgba(227,184,102,0.42)', text: '#e3b866' },
+    { name: 'Varṣā',   eng: 'Monsoon',      start: ws + 180, color: 'rgba(99,183,176,0.42)',  text: '#63b7b0' },
+    { name: 'Śarad',   eng: 'Autumn',       start: ws + 240, color: 'rgba(217,147,127,0.42)', text: '#d9937f' },
+    { name: 'Hemanta', eng: 'Early Winter', start: ws + 300, color: 'rgba(169,154,210,0.42)', text: '#a99ad2' }
   ];
 
   const R_season = 155; // radius for season arcs (inside ecliptic path)
@@ -558,7 +557,7 @@ function draw() {
     else ctx.lineTo(p.x, p.y);
   });
   ctx.closePath();
-  ctx.strokeStyle = 'rgba(239,83,80,0.35)';
+  ctx.strokeStyle = 'rgba(232,115,90,0.35)';
   ctx.lineWidth = 1.5;
   ctx.setLineDash([6, 4]);
   ctx.stroke();
@@ -580,8 +579,8 @@ function draw() {
     ctx.arc(p.x, p.y, pt.r, 0, Math.PI * 2);
     ctx.fillStyle = pt.color;
     ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 2;
     ctx.stroke();
 
   });
@@ -606,7 +605,7 @@ function draw() {
     ctx.arc(p.x, p.y, pt.r, 0, Math.PI * 2);
     ctx.fillStyle = pt.color;
     ctx.fill();
-    ctx.strokeStyle = '#0b1018';
+    ctx.strokeStyle = '#000';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -618,25 +617,25 @@ function draw() {
   // Centre Earth
   ctx.beginPath();
   ctx.arc(CX, CY, 18, 0, Math.PI * 2);
-  ctx.fillStyle = '#4fc3f7';
+  ctx.fillStyle = '#fff';
   ctx.fill();
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 3;
   ctx.stroke();
   ctx.font = 'bold 10px system-ui';
-  ctx.fillStyle = '#0b1018';
+  ctx.fillStyle = '#000';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('Earth', CX, CY);
 
   // Title inside
   ctx.font = '13px system-ui';
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
   ctx.fillText('Precession of the Equinoxes', CX, CY + 40);
 
   // Year badge
   ctx.font = 'bold 16px system-ui';
-  ctx.fillStyle = '#f0a500';
+  ctx.fillStyle = '#d4a24c';
   const yearLabel = year > 0 ? year + ' CE' : (year === 0 ? 'Year 0' : Math.abs(year) + ' BCE');
   ctx.fillText(yearLabel, CX, CY - 40);
 
