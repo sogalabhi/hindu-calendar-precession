@@ -49,21 +49,3 @@ const EPOCH_LABELS = {
   "490":  "Sūrya Siddhānta (≈490 CE)",
   "-148": "Varāhamihira (148 BCE – VE at 0° Aśvinī/Meṣa)"
 };
-
-// --- Seasons model (seasons.html) ---------------------------------------
-// The six ṛtus, each 60° of tropical longitude, beginning at the winter solstice
-// (tropical 270°). They are tied to the solstices, so they move with precession.
-const RTUS = [
-  { name: "Śiśira",  eng: "Late winter",  key: "rtu1" },
-  { name: "Vasanta", eng: "Spring",       key: "rtu2" },
-  { name: "Grīṣma",  eng: "Summer",       key: "rtu3" },
-  { name: "Varṣā",   eng: "Monsoon",      key: "rtu4" },
-  { name: "Śarad",   eng: "Autumn",       key: "rtu5" },
-  { name: "Hemanta", eng: "Early winter", key: "rtu6" }
-];
-
-// Sun's geocentric tropical longitude at perihelion, J2000.0 (early January).
-// Earth's heliocentric longitude of perihelion is 102.937°; seen from Earth the Sun is opposite, at +180°.
-const PERI_TROP_J2000 = 282.937;
-// Apsidal precession relative to the fixed stars (″/yr): one sidereal circuit in ~112,000 years.
-const APSIDAL_RATE = 11.6;
