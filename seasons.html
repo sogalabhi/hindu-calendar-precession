@@ -14,11 +14,24 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="alternate icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  // Apply the saved theme before first paint (dark unless the visitor chose light)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+  })();
+</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-model="seasons">
-  <h1>Ayanamsha Adjusted Model with Seasons</h1>
-  <p class="subtitle">Antiquity of the Hindu Calendar · Precession of the Equinoxes, the six Ṛtus, Perihelion &amp; Aphelion against Nakshatras (Star Mansions) &amp; Rashis (Zodiac Mansions)</p>
+  <header class="page-head">
+    <div>
+      <h1>Ayanamsha Adjusted Model with Seasons</h1>
+      <p class="subtitle">Antiquity of the Hindu Calendar · Precession of the Equinoxes, the six Ṛtus, Perihelion &amp; Aphelion against Nakshatras (Star Mansions) &amp; Rashis (Zodiac Mansions)</p>
+    </div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Light mode</button>
+  </header>
   <p class="model-nav"><a href="hindu_calendar_precession.html">← Basic model</a> · <span class="current">Ayanamsha adjusted model with seasons</span></p>
 
   <div class="layout">

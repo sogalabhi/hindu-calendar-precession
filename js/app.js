@@ -93,6 +93,24 @@
   // --- init ----------------------------------------------------------
   function resize() { view = setupCanvas(canvas, ctx); render(); }
 
+  // --- light / dark theme --------------------------------------------
+  const themeBtn = document.getElementById('themeToggle');
+  function syncThemeButton() {
+    const light = document.documentElement.dataset.theme === 'light';
+    themeBtn.textContent = light ? 'Dark mode' : 'Light mode';
+    themeBtn.setAttribute('aria-pressed', String(light));
+  }
+  if (themeBtn) {
+    syncThemeButton();
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) { /* private mode: not remembered */ }
+      syncThemeButton();
+      if (ctx) resize();   // canvas colours are read from the CSS variables
+    });
+  }
+
   try {
     if (!canvas || !ctx) throw new Error('Canvas not available');
     syncYearControls();
